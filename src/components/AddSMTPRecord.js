@@ -1,6 +1,4 @@
 import React, {useState} from "react";
-import {Navbar} from "./subcomponents/Navbar";
-import {Sidebar} from "./subcomponents/Sidebar";
 import Select from 'react-select'
 
 const AddSMTPRecord=() => {
@@ -22,8 +20,6 @@ const AddSMTPRecord=() => {
     ]);
     return(
         <>
-            <Navbar/>
-            <Sidebar/>
             <div id="content">
                 <div className="container" style={{marginTop:"20px"}}>
                     <div className="card panel-primary caro" style={{height:"auto"}}>

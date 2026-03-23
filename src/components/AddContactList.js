@@ -1,7 +1,4 @@
 import React, { useState,useEffect } from "react";
-import { Navbar } from "./subcomponents/Navbar";
-import { Sidebar } from "./subcomponents/Sidebar";
-import 'rsuite/Table/styles/index.css';
 import { Table, Input, IconButton, Button, InputNumber, DatePicker } from 'rsuite';
 import { VscEdit, VscSave, VscRemove } from 'react-icons/vsc';
 
@@ -69,8 +66,6 @@ const AddContactList = () => {
     return (
         <>
             <style>{styles}</style>
-            <Navbar />
-            <Sidebar />
             <div id="content">
                 <div className="container" style={{ marginTop: "30px" }}>
                     <div className="card panel-primary caro" style={{ height: "auto", marginBottom: "40px" }}>

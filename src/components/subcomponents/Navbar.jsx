@@ -1,7 +1,14 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 export const Navbar=()=>{
-    const isMobile = window.innerWidth < 576;
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const updateIsMobile = () => setIsMobile(window.innerWidth < 576);
+        updateIsMobile();
+        window.addEventListener("resize", updateIsMobile);
+        return () => window.removeEventListener("resize", updateIsMobile);
+    }, []);
     return(
         <>
             <nav
@@ -11,9 +18,9 @@ export const Navbar=()=>{
                 }}
             >
                 <div className="container">
-                    <a className="navbar-brand" href="#">
+                    <span className="navbar-brand">
                         Emailert
-                    </a>
+                    </span>
                     <button
                         data-bs-toggle="collapse"
                         className="navbar-toggler"
@@ -33,11 +40,11 @@ export const Navbar=()=>{
                         </ul>
                         <ul className="navbar-nav ms-auto">
                             <li className="nav-item dropdown">
-                                <a
+                                <button
+                                    type="button"
                                     className=" nav-link d-flex align-items-center"
                                     aria-expanded="false"
                                     data-bs-toggle="dropdown"
-                                    href="#"
                                     style={{
                                         padding: 0,
                                         borderRadius: "50%",
@@ -50,7 +57,7 @@ export const Navbar=()=>{
                                         backgroundRepeat: 'no-repeat'
                                     }}
                                 >
-                                </a>
+                                </button>
                                 <div
                                     className="dropdown-menu text-bg-light dropdown-menu-end"
                                     data-bs-theme="light"
@@ -63,15 +70,15 @@ export const Navbar=()=>{
                                         marginTop: isMobile ? "12px" : "0px"
                                     }}
                                 >
-                                    <a className="dropdown-item" href="#">
+                                    <button type="button" className="dropdown-item">
                                         First Item
-                                    </a>
-                                    <a className="dropdown-item" href="#">
+                                    </button>
+                                    <button type="button" className="dropdown-item">
                                         Second Item
-                                    </a>
-                                    <a className="dropdown-item" href="#">
+                                    </button>
+                                    <button type="button" className="dropdown-item">
                                         Third Item
-                                    </a>
+                                    </button>
                                 </div>
                             </li>
                         </ul>

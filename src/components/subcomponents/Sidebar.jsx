@@ -5,10 +5,9 @@ import smtp from "../../icons/smtp.svg";
 import home from "../../icons/home.svg";
 import emailtemplate from "../../icons/email-template.svg";
 import { FaAngleDown } from "react-icons/fa";
-import {useNavigate} from "react-router-dom";
-import "./css/Sidebar.css";
+import { useRouter } from "next/router";
 export const Sidebar=()=>{
-    const navigate=useNavigate();
+    const router = useRouter();
     const [sidebarClass,Set_sidebarClass]=useState('sidebar not-expanded');
     const [sidebarListMenuNames,Set_sidebarListMenuNames]=useState('sidebarmenu-list-names noshow');
     const toggleSidebar=()=>{
@@ -54,9 +53,8 @@ export const Sidebar=()=>{
                         gap: "10px"
                     }}
                 >
-                    <a
+                    <div
                         className="nav-link d-flex align-items-center"
-                        href="#"
                         style={{
                             padding: 0,
                             borderRadius: "50%",
@@ -71,7 +69,7 @@ export const Sidebar=()=>{
                             backgroundPosition: "center",
                             backgroundRepeat: "no-repeat"
                         }}
-                    ></a>
+                    ></div>
                     <span
                         className={`sidebar-greeting ${sidebarListMenuNames}`}
                         style={{
@@ -88,11 +86,11 @@ export const Sidebar=()=>{
                     </span>
                 </div>
                 <ul className="sidebar-nav"  style={{marginTop:"20px",fontSize:"13px"}}>
-                    <li className="sidebar-item" onClick={()=>navigate('/dashboard')}>
-                        <a id="linkhome" className="sidebar-item-link">
-                            <img alt="" src={home} id="clickable" className="img-responsive marlef" width={15}/>
+                    <li className="sidebar-item" onClick={() => router.push('/dashboard')}>
+                        <div id="linkhome" className="sidebar-item-link">
+                            <img alt="" src={home?.src || home} id="clickable" className="img-responsive marlef" width={15}/>
                             <span className={sidebarListMenuNames}>&nbsp;&nbsp;&nbsp;Home</span>
-                        </a>
+                        </div>
                     </li>
 
                     <li className="sidebar-item" id="lino1"
@@ -100,19 +98,18 @@ export const Sidebar=()=>{
                         onMouseEnter={(e)=>open_submenu2("sublist")}
                     >
                         {/*<Link to='/Trading' className="sidebar-item-link">TradesPhysicals</Link>*/}
-                        <a id="link1" className="sidebar-item-link"
-                            /*to="/Trading"*/>
-                            <img alt="" src={campaign} className="img-responsive marlef" width={15} />
+                        <div id="link1" className="sidebar-item-link">
+                            <img alt="" src={campaign?.src || campaign} className="img-responsive marlef" width={15} />
                             <span className={sidebarListMenuNames}>&nbsp;&nbsp;&nbsp;Campaigns&nbsp;
                                 {/*<FaAngleDown/>*/}
                                 <FaAngleDown/></span>
-                        </a>
+                        </div>
                         <ul id="sublist" className="sidebar-sublist not-expd">
-                            <li onClick={()=>navigate('/add-campaign')}
+                            <li onClick={() => router.push('/add-campaign')}
                                 className="sidebar-sublist-item">
                                 <i className="bi bi-caret-right-fill"></i>&nbsp;&nbsp;
                                 Add Campaign</li>
-                            <li onClick={()=>navigate('/manage-campaigns')}
+                            <li onClick={() => router.push('/manage-campaigns')}
                                 className="sidebar-sublist-item">
                                 <i className="bi bi-caret-right-fill"></i>&nbsp;&nbsp;
                                 Manage Campaigns</li>
@@ -122,18 +119,18 @@ export const Sidebar=()=>{
                     <li className="sidebar-item"
                         onMouseLeave={(e)=>close_submenu2("sublist2")}
                         onMouseEnter={(e)=>open_submenu2("sublist2")}>
-                        <a id="link2" className="sidebar-item-link" style={{textDecoration:"none"}}>
-                            <img alt="" src={contact} className="img-responsive marlef" width={15} />
+                        <div id="link2" className="sidebar-item-link" style={{textDecoration:"none"}}>
+                            <img alt="" src={contact?.src || contact} className="img-responsive marlef" width={15} />
                             <span className={sidebarListMenuNames}>&nbsp;&nbsp;&nbsp;Contact Lists&nbsp;
                                 <FaAngleDown/></span>
-                        </a>
+                        </div>
                         <ul id="sublist2" className="sidebar-sublist not-expd">
                             <li className="sidebar-sublist-item"
-                                onClick={()=>navigate('/add-contact-list')}>
+                                onClick={() => router.push('/add-contact-list')}>
                                 <i className="bi bi-caret-right-fill"></i>&nbsp;&nbsp;
                                 Add Contact List</li>
                             <li className="sidebar-sublist-item"
-                                onClick={()=>navigate('/manage-contact-list')}
+                                onClick={() => router.push('/manage-contact-list')}
                             >
                                 <i className="bi bi-caret-right-fill"></i>&nbsp;&nbsp;
                                 Manage Contact Lists</li>
@@ -143,14 +140,14 @@ export const Sidebar=()=>{
                         onMouseLeave={(e)=>close_submenu2("sublist3")}
                         onMouseEnter={(e)=>open_submenu2("sublist3")}
                     >
-                        <a id="link3" className="sidebar-item-link" href="#">
-                            <img src={smtp} className="img-responsive marlef" width={15} />
+                        <div id="link3" className="sidebar-item-link">
+                            <img alt="" src={smtp?.src || smtp} className="img-responsive marlef" width={15} />
                             <span className={sidebarListMenuNames}>&nbsp;&nbsp;&nbsp;SMTP Record&nbsp;
                                 <FaAngleDown/></span>
-                        </a>
+                        </div>
                         <ul id="sublist3" className="sidebar-sublist not-expd">
                             <li className="sidebar-sublist-item"
-                                onClick={()=>navigate('/add-smtp-record')}
+                                onClick={() => router.push('/add-smtp-record')}
                             >
                                 <i className="bi bi-caret-right-fill"></i>&nbsp;&nbsp;Add SMTP Record</li>
                             <li className="sidebar-sublist-item">
@@ -161,17 +158,17 @@ export const Sidebar=()=>{
                         onMouseLeave={(e)=>close_submenu2("sublist4")}
                         onMouseEnter={(e)=>open_submenu2("sublist4")}
                     >
-                        <a id="link3" className="sidebar-item-link" href="#">
-                            <img src={emailtemplate} className="img-responsive marlef" width={15} />
+                        <div id="link3" className="sidebar-item-link">
+                            <img alt="" src={emailtemplate?.src || emailtemplate} className="img-responsive marlef" width={15} />
                             <span className={sidebarListMenuNames}>&nbsp;&nbsp;&nbsp;Email Templates&nbsp;
                                 <FaAngleDown/></span>
-                        </a>
+                        </div>
                         <ul id="sublist4" className="sidebar-sublist not-expd">
                             <li className="sidebar-sublist-item"
-                                onClick={()=>navigate('/add-template')}>
+                                onClick={() => router.push('/add-template')}>
                                 <i className="bi bi-caret-right-fill"></i>&nbsp;&nbsp;Add Email Template</li>
                             <li className="sidebar-sublist-item"
-                                onClick={()=>navigate('/manage-templates')}>
+                                onClick={() => router.push('/manage-templates')}>
                                 <i className="bi bi-caret-right-fill"></i>&nbsp;&nbsp;Manage Email Templates</li>
                         </ul>
                     </li>

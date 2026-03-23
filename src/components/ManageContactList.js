@@ -1,14 +1,10 @@
 import React, {useState} from "react";
-import {Navbar} from "./subcomponents/Navbar";
-import {Sidebar} from "./subcomponents/Sidebar";
 
 export default function ManageContactList(){
     const [templates,Set_templates]=useState([1,2,3,4,5,6,7]);
 
     return(
         <>
-            <Navbar/>
-            <Sidebar/>
             <div id="content">
                 <div className="container" style={{marginTop:"20px"}}>
                     <div className="card panel-primary caro" style={{height:"auto"}}>

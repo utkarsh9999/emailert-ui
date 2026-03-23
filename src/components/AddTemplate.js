@@ -1,7 +1,9 @@
 import React, { useState } from "react";
-import { Navbar } from "./subcomponents/Navbar";
-import { Sidebar } from "./subcomponents/Sidebar";
-import WysiwigEditor from "./subcomponents/WysiwigEditor";
+import dynamic from "next/dynamic";
+
+const WysiwigEditor = dynamic(() => import("./subcomponents/WysiwigEditor"), {
+    ssr: false
+});
 
 const AddTemplate = () => {
     const [templateName, setTemplateName] = useState('');
@@ -25,8 +27,6 @@ const AddTemplate = () => {
 
     return (
         <>
-            <Navbar />
-            <Sidebar />
             <div id="content">
                 <div className="container" style={{ marginTop: "30px" }}>
                     <div className="card panel-primary caro" style={{ height: "auto", marginBottom: "40px" }}>

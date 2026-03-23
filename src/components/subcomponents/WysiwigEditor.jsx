@@ -1,6 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react';
 import JoditEditor from 'jodit-react';
-import '../../App.css'
 
 const WysiwigEditor = ({ placeholder, value, onChange }) => {
     const editor = useRef(null);
