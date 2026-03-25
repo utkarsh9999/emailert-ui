@@ -34,12 +34,13 @@
     color: black;
 }
 #content {
-    margin-left: 90px;
-    height: 647px;
+    margin-left: 0px;
+    height: calc(100vh - 56px);
     width: inherit;
     margin-top: 56px;
     background-color: rgb(235, 235, 235);
     overflow-y: scroll;
+    overflow-x: hidden;
 }
 
 #btnToggleSidebar {
@@ -367,4 +368,9 @@ label{
 #flexSwitchCheckDefault:checked{
     box-shadow: none;
     border: 2px solid dodgerblue;
+}
+.dropdown-menu{
+    box-shadow: 0 2px 40px -22px #3b3b3b;
+    font-size: 14px;
+    border-radius: 2px;
 }

@@ -1,62 +1,120 @@
 import Head from "next/head";
 import Script from "next/script";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import "../src/index.css";
 import "../src/App.css";
 import "../src/components/subcomponents/css/Sidebar.css";
 import "rsuite/Table/styles/index.css";
 import { Navbar } from "../src/components/subcomponents/Navbar";
-import { Sidebar } from "../src/components/subcomponents/Sidebar";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
+  const [isPageLoading, setIsPageLoading] = useState(false);
+  const loadStartRef = useRef(0);
+  const hideTimerRef = useRef(null);
+  const navTokenRef = useRef(0);
   const withShell = router.pathname !== "/";
+
+  useEffect(() => {
+    const clearHideTimer = () => {
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current);
+        hideTimerRef.current = null;
+      }
+    };
+
+    const handleStart = () => {
+      navTokenRef.current += 1;
+      clearHideTimer();
+      loadStartRef.current = Date.now();
+      setIsPageLoading(true);
+    };
+
+    const handleEnd = () => {
+      const tokenAtEnd = navTokenRef.current;
+      const elapsed = Date.now() - loadStartRef.current;
+      const remaining = Math.max(0, 1000 - elapsed);
+
+      clearHideTimer();
+      hideTimerRef.current = setTimeout(() => {
+        if (tokenAtEnd === navTokenRef.current) {
+          setIsPageLoading(false);
+        }
+      }, remaining);
+    };
+
+    router.events.on("routeChangeStart", handleStart);
+    router.events.on("routeChangeComplete", handleEnd);
+    router.events.on("routeChangeError", handleEnd);
+
+    return () => {
+      clearHideTimer();
+      router.events.off("routeChangeStart", handleStart);
+      router.events.off("routeChangeComplete", handleEnd);
+      router.events.off("routeChangeError", handleEnd);
+    };
+  }, [router.events]);
 
   return (
     <>
-      <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
-        <link
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
-          crossOrigin="anonymous"
-        />
-        <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
-        />
-        <title>Emailert</title>
-      </Head>
       <style jsx global>{`
+        html,
+        body,
+        #__next {
+          height: 100%;
+        }
         body {
           font-family: Satoshi !important;
-          font-size: 12px !important;
+          font-size: 14px !important;
+          overflow: hidden;
+        }
+        .page-loader-overlay {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgb(255, 255, 255);
+          z-index: 1020;
+          backdrop-filter: blur(1px);
         }
       `}</style>
-      <Script
-        src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
-      <Script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
-        integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
       {withShell ? (
         <>
           <Navbar />
-          <Sidebar />
           <Component {...pageProps} />
         </>
       ) : (
         <Component {...pageProps} />
       )}
+      {isPageLoading && (
+        <div
+          className="page-loader-overlay"
+          style={{ top: withShell ? "56px" : "0" }}
+          role="status"
+          aria-live="polite"
+          aria-label="Loading page"
+        >
+          <div className="spinner-border text-primary" style={{ width: "2.5rem", height: "2.5rem" }} />
+        </div>
+      )}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </>
   );
 }

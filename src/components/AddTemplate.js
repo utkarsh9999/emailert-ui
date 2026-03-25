@@ -1,28 +1,53 @@
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from 'next/router';
+import { templateAPI } from '../../lib/api';
+import { toast, ToastContainer } from 'react-toastify';
 
 const WysiwigEditor = dynamic(() => import("./subcomponents/WysiwigEditor"), {
     ssr: false
 });
 
 const AddTemplate = () => {
+    const router = useRouter();
     const [templateName, setTemplateName] = useState('');
     const [templateDescription, setTemplateDescription] = useState('');
     const [content, setContent] = useState('');
+    const [loading, setLoading] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
 
-        const templateData = {
-            name: templateName,
-            description: templateDescription,
-            content: content
-        };
+        try {
+            const templateData = {
+                name: templateName,
+                description: templateDescription,
+                html_content: content,
+                text_content: content.replace(/<[^>]*>/g, '') // Strip HTML for text content
+            };
 
-        console.log("Submitted Template:", templateData);
-
-        // You can replace this with an actual API call
-        // fetch("/api/templates", { method: "POST", body: JSON.stringify(templateData) })
+            await templateAPI.create(templateData);
+            toast.success('Template created successfully!', {
+                position: 'top-center',
+                autoClose: 2000,
+                theme: 'colored',
+                style: {
+                    background: '#028c00',
+                    color: 'white'
+                }
+            });
+            
+            // Reset form
+            setTemplateName('');
+            setTemplateDescription('');
+            setContent('');
+            
+        } catch (err) {
+            toast.error('Failed to create template: ' + err.message);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -30,7 +55,17 @@ const AddTemplate = () => {
             <div id="content">
                 <div className="container" style={{ marginTop: "30px" }}>
                     <div className="card panel-primary caro" style={{ height: "auto", marginBottom: "40px" }}>
-                        <div className="card-header" style={{ fontWeight: "bold", fontSize: "14px" }}>Add Template</div>
+                        <div className="card-header" style={{ fontWeight: "bold", fontSize: "14px" }}>
+                            <div className="d-flex justify-content-between align-items-center">
+                                <span>Add Template</span>
+                                <button 
+                                    className="btn btn-outline-primary btn-sm shd"
+                                    onClick={() => router.push('/manage-templates')}
+                                >
+                                    <i className="bi bi-arrow-left me-1"></i> Back to Manage Templates
+                                </button>
+                            </div>
+                        </div>
                         <div className="card-body bg-light" id="cardbod">
                             <div className="row">
                                 <form className="container mt-4" onSubmit={handleSubmit}>
@@ -70,8 +105,16 @@ const AddTemplate = () => {
                                                 type="submit"
                                                 style={{ float: "right" }}
                                                 className="btn btn-primary shd"
+                                                disabled={loading}
                                             >
-                                                Create Template
+                                                {loading ? (
+                                                    <>
+                                                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                        Creating...
+                                                    </>
+                                                ) : (
+                                                    'Create Template'
+                                                )}
                                             </button>
                                         </div>
                                     </div>
@@ -81,6 +124,7 @@ const AddTemplate = () => {
                     </div>
                 </div>
             </div>
+            <ToastContainer />
         </>
     );
 };
